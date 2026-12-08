@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Gestor Salón Xanadú</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head><body>
+
+<div class="app">
+<aside><img class="logo" id="logo" alt="Xanadú, Momentos Inolvidables"><nav id="nav"></nav>
+<select id="role" onchange="role=this.value;if(role!='admin'&&tab=='gan')tab='cot';render()"><option value="admin">Administrador</option><option value="ventas">Ventas / recepción</option></select></aside>
+<div class="mw"><main id="main"></main></div></div>
+<div id="doc" hidden></div>
+<script src="js/app.js"></script>
+</body></html>
