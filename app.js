@@ -2,7 +2,7 @@
 /* ===== CAPA DE DATOS: aquí se conecta su base de datos =====
    Hoy guarda en el navegador. Para su base, reemplace load() y save()
    por llamadas a su API (fetch a su servidor) sin tocar el resto. */
-const SB_URL=(window.XANADU||{}).url||'',SB_KEY=(window.XANADU||{}).key||''; // se configuran en js/config.js
+const SB_URL=(window.XANADU||{}).url||'',SB_KEY=(window.XANADU||{}).key||''; // se configuran en config.js
 let sb=null,sbErr='';try{if(SB_URL&&SB_KEY){if(window.supabase)sb=supabase.createClient(SB_URL,SB_KEY);else sbErr='No cargó la librería de Supabase.'}}catch(e){sbErr=e.message}
 function setStatus(k,m){const el=document.getElementById('st');if(!el)return;el.className='st '+k;el.textContent=k=='ok'?'Conectado a Supabase':k=='error'?'Error de Supabase: '+(m||''):'Modo local: sin base de datos'}
 const DB={key:'xanadu-v1',
@@ -27,7 +27,7 @@ if(!S){S={cat:CAT,n:3,ev:[
  {id:1,client:'María López',phone:'5512345678',date:'2026-12-12',type:'XV años',guests:150,status:'Apartado',disc:0,lines:lines(['salon','mob','mesa','man'],150,CAT),pays:[{d:'2026-11-20',a:10000,n:'Anticipo'}],provs:[{n:'DJ Sonido Pro',c:4000,paid:false}]},
  {id:2,client:'Carlos Ruiz',phone:'5598765432',date:'2026-12-20',type:'Boda',guests:200,status:'Cotizado',disc:5,lines:lines(['salon','mob','banq','mes'],200,CAT),pays:[],provs:[]}]};}
 const save=()=>DB.save(S);
-const LG='assets/logo.webp';
+const LG='logo.webp';
 Object.assign(IC,{ini:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',pro:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 20a7 7 0 0 0-3-5.7"/>',con:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',ctr:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'});
 Object.assign(HERO,{pro:['Prospectos de redes','Quién preguntó, por dónde llegó y en qué quedó.'],con:['Contenido de redes','Planea qué publicar y cuándo, y guarda tus ideas.'],ctr:['Contrato','Redáctalo a tu manera; se llena solo con los datos de cada evento.']});
 const CT0=`CONTRATO DE RENTA DE SALÓN
@@ -165,6 +165,6 @@ async function start(ses){who=(ses.user.email||'equipo').split('@')[0];role=((se
 async function doLogin(){const m=$('#lem').value.trim(),pw=$('#lpw').value,e=$('#lerr');e.textContent='';
  const r=await sb.auth.signInWithPassword({email:m,password:pw});if(r.error){e.textContent='No se pudo entrar: '+r.error.message;return}start(r.data.session)}
 async function boot(){
- if(!sb){setStatus('local');if(SB_URL||SB_KEY){setStatus('error',sbErr||'revise js/config.js')}render();return}
+ if(!sb){setStatus('local');if(SB_URL||SB_KEY){setStatus('error',sbErr||'revise config.js')}render();return}
  const r=await sb.auth.getSession();if(r.data&&r.data.session)start(r.data.session);else{$('#role').hidden=true;$('#login').hidden=false;setStatus('ok')}}
 boot();

@@ -1,12 +1,12 @@
 # Gestor Salón Xanadú
 
-Archivos: `index.html`, `css/styles.css`, `js/config.js`, `js/app.js`, `assets/logo.webp`.
+Archivos: `index.html`, `styles.css`, `config.js`, `app.js`, `logo.webp`.
 
 ## 1. Publicar en GitHub Pages
 Sube el contenido de esta carpeta al repositorio (index.html en la raíz) y activa Settings → Pages → `main` / root.
 
 ## 2. Conectar Supabase
-1. En `js/config.js` pega la **URL** del proyecto (`https://xxxx.supabase.co`) y la **anon / publishable key**.
+1. En `config.js` pega la **URL** del proyecto (`https://xxxx.supabase.co`) y la **anon / publishable key**.
 2. En Supabase → SQL Editor, ejecuta todo esto:
 
 ```sql
